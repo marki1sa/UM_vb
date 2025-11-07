@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель мастера</title>
+    <style>
+        body {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+    <link rel="stylesheet" href="style-ejs.css">
+</head>
+
+<body>
+    <a href="/profile" class="back-link">Назад в профиль</a>
+    <h1>Панель мастера</h1>
+    <p>Управление заказами</p>
+
+    <div>
+        <h2>Все заказы</h2>
+        <% if (orders.length> 0) { %>
+            <% orders.forEach(order=> { %>
+                <div class="order">
+                    <h3>Заказ #<%= order.order_code %>
+                    </h3>
+                    <p><strong>Клиент:</strong>
+                        <%= order.Client.client_name %>
+                    </p>
+                    <p><strong>Тип украшения:</strong>
+                        <%= order.JewelryType.name %>
+                    </p>
+                    <p><strong>Металл:</strong>
+                        <%= order.Metal.name %>
+                    </p>
+                    <p><strong>Вставка:</strong>
+                        <%= order.Insert.name %>
+                    </p>
+                    <p><strong>Текущий статус:</strong>
+                        <%= order.OrderStatus.name %>
+                    </p>
+
+                    <form method="POST" action="/update-order/<%= order.order_code %>">
+                        <div class="grid-2">
+                            <div>
+                                <label>Вес металла (г):</label>
+                                <input type="number" name="metal_weight_grams" value="<%= order.metal_weight_grams %>"
+                                    step="0.01" required>
+                            </div>
+                            <div>
+                                <label>Общая стоимость:</label>
+                                <input type="number" name="total_cost" value="<%= order.total_cost %>" step="0.01"
+                                    required>
+                            </div>
+                        </div>
+                        <div>
+                            <label>Статус заказа:</label>
+                            <select name="status_code" required>
+                                <% statuses.forEach(status=> { %>
+                                    <option value="<%= status.status_code %>" <%=order.status_code===status.status_code
+                                        ? 'selected' : '' %>>
+                                        <%= status.name %>
+                                    </option>
+                                    <% }); %>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Описание:</label>
+                            <textarea name="detailed_description"><%= order.detailed_description || '' %></textarea>
+                        </div>
+                        <button type="submit" class="update-btn">Обновить заказ</button>
+                    </form>
+                </div>
+                <% }); %>
+                    <% } else { %>
+                        <p>Заказов не найдено</p>
+                        <% } %>
+    </div>
+
+    <a href="/logout" class="logout-btn">Выйти</a>
+</body>
+
+</html>

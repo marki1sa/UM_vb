@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора</title>
+    <style>
+        body {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .btn { padding: 8px 16px; border: none; border-radius: 3px; text-decoration: none; font-size: 12px; }
+    </style>
+    <link rel="stylesheet" href="style-ejs.css">
+</head>
+
+<body>
+    <a href="/profile" class="back-link">Назад в профиль</a>
+    <h1>Панель администратора</h1>
+    <p>Управление справочниками и мастерами</p>
+
+    <div class="grid-2">
+        <div class="section">
+            <h2>Металлы</h2>
+            <form method="POST" action="/admin/add-metal">
+                <div>
+                    <label>Название:</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div>
+                    <label>Стоимость за грамм:</label>
+                    <input type="number" name="cost_per_gram" step="0.01" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Добавить металл</button>
+            </form>
+            <h3>Существующие металлы:</h3>
+            <ul>
+                <% metals.forEach(metal=> { %>
+                    <li>
+                        <%= metal.name %> - <%= metal.cost_per_gram %> руб/г
+                                <div>
+                                    <a href="/admin/edit-metal/<%= metal.metal_type_code %>"
+                                        class="btn btn-warning">Редактировать</a>
+                                    <form method="POST" action="/admin/delete-metal/<%= metal.metal_type_code %>"
+                                        style="display: inline; margin-left: 5px;">
+                                        <button type="submit" onclick="return confirm('Удалить этот металл?')"
+                                            class="btn btn-danger">Удалить</button>
+                                    </form>
+                                </div>
+                    </li>
+                    <% }); %>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Вставки</h2>
+            <form method="POST" action="/admin/add-insert">
+                <div>
+                    <label>Название:</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div>
+                    <label>Вес (г):</label>
+                    <input type="number" name="weight" step="0.01">
+                </div>
+                <div>
+                    <label>Количество:</label>
+                    <input type="number" name="quantity">
+                </div>
+                <div>
+                    <label>Стоимость за грамм:</label>
+                    <input type="number" name="cost_per_gram" step="0.01">
+                </div>
+                <button type="submit" class="btn btn-primary">Добавить вставку</button>
+            </form>
+            <h3>Существующие вставки:</h3>
+            <ul>
+                <% inserts.forEach(insert=> { %>
+                    <li>
+                        <%= insert.name %>
+                            <%= insert.weight ? `- ${insert.weight}г` : '' %>
+                                <div>
+                                    <a href="/admin/edit-insert/<%= insert.insert_type_code %>"
+                                        class="btn btn-warning">Редактировать</a>
+                                    <form method="POST" action="/admin/delete-insert/<%= insert.insert_type_code %>"
+                                        style="display: inline; margin-left: 5px;">
+                                        <button type="submit" onclick="return confirm('Удалить эту вставку?')"
+                                            class="btn btn-danger">Удалить</button>
+                                    </form>
+                                </div>
+                    </li>
+                    <% }); %>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Типы украшений</h2>
+            <form method="POST" action="/admin/add-jewelry-type">
+                <div>
+                    <label>Название:</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div>
+                    <label>Описание:</label>
+                    <textarea name="description" style="height: 80px;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Добавить тип</button>
+            </form>
+            <h3>Существующие типы:</h3>
+            <ul>
+                <% jewelryTypes.forEach(type=> { %>
+                    <li>
+                        <%= type.name %>
+                            <%= type.description ? ` - ${type.description}` : '' %>
+                                <div>
+                                    <a href="/admin/edit-jewelry-type/<%= type.jewelry_type_code %>"
+                                        class="btn btn-warning">Редактировать</a>
+                                    <form method="POST"
+                                        action="/admin/delete-jewelry-type/<%= type.jewelry_type_code %>"
+                                        style="display: inline; margin-left: 5px;">
+                                        <button type="submit" onclick="return confirm('Удалить этот тип украшения?')"
+                                            class="btn btn-danger">Удалить</button>
+                                    </form>
+                                </div>
+                    </li>
+                    <% }); %>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Мастера</h2>
+            <form method="POST" action="/admin/add-master">
+                <div>
+                    <label>Имя мастера:</label>
+                    <input type="text" name="master_name" required>
+                </div>
+                <div>
+                    <label>Телефон:</label>
+                    <input type="text" name="phone" required>
+                </div>
+                <div>
+                    <label>Специализация:</label>
+                    <input type="text" name="specialization" required>
+                </div>
+                <div>
+                    <label>Опыт (лет):</label>
+                    <input type="number" name="experience" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Добавить мастера</button>
+            </form>
+            <h3>Существующие мастера:</h3>
+            <ul>
+                <% masters.forEach(master=> { %>
+                    <li>
+                        <%= master.master_name %> - <%= master.specialization %> (<%= master.experience %> лет)
+                                    <div>
+                                        <a href="/admin/edit-master/<%= master.master_code %>"
+                                            class="btn btn-warning">Редактировать</a>
+                                        <form method="POST" action="/admin/delete-master/<%= master.master_code %>"
+                                            style="display: inline; margin-left: 5px;">
+                                            <button type="submit" onclick="return confirm('Удалить этого мастера?')"
+                                                class="btn btn-danger">Удалить</button>
+                                        </form>
+                                    </div>
+                    </li>
+                    <% }); %>
+            </ul>
+        </div>
+    </div>
+
+    <a href="/logout" class="logout-btn">Выйти</a>
+</body>
+
+</html>

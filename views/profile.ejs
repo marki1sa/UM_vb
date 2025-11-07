@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль</title>
+    <link rel="stylesheet" href="style-ejs.css">
+</head>
+<body>
+    <div class="profile-container">
+        <h1>Добро пожаловать, <%= user.client_name %>!</h1>
+        <p>Ваша роль: <%= user.role %></p>
+        
+        <% if (user.role === 'Клиент') { %>
+            <a href="/create-order" class="link">Создать новый заказ</a>
+        <% } %>
+        
+        <% if (user.role === 'Мастер') { %>
+            <a href="/master" class="link">Панель мастера</a>
+        <% } %>
+        
+        <% if (user.role === 'Администратор') { %>
+            <a href="/admin" class="link">Панель админа</a>
+        <% } %>
+        
+        <a href="/logout" class="logout-btn">Выйти</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование мастера</title>
+    <style>
+        body {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+    </style>
+    <link rel="stylesheet" href="/style-ejs.css">
+</head>
+
+<body>
+    <h1>Редактирование мастера</h1>
+    <form method="POST" action="/admin/update-master/<%= master.master_code %>">
+        <div>
+            <label>Имя мастера:</label>
+            <input type="text" name="master_name" value="<%= master.master_name %>" required>
+        </div>
+        <div>
+            <label>Телефон:</label>
+            <input type="text" name="phone" value="<%= master.phone %>" required>
+        </div>
+        <div>
+            <label>Специализация:</label>
+            <input type="text" name="specialization" value="<%= master.specialization %>" required>
+        </div>
+        <div>
+            <label>Опыт (лет):</label>
+            <input type="number" name="experience" value="<%= master.experience %>" required>
+        </div>
+        <button type="submit" class="btn btn-success">Обновить</button>
+        <a href="/admin" class="btn btn-secondary">Отмена</a>
+    </form>
+</body>
+
+</html>

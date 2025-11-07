@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование вставки</title>
+    <style>
+        body { max-width: 500px; margin: 50px auto; padding: 20px; font-family: Arial, sans-serif; }
+        input, select { width: 100%; padding: 8px; margin-bottom: 10px; }
+    </style>
+    <link rel="stylesheet" href="/style-ejs.css">
+</head>
+<body>
+    <h1>Редактирование вставки</h1>
+    <form method="POST" action="/admin/update-insert/<%= insert.insert_type_code %>">
+        <div>
+            <label>Название:</label>
+            <input type="text" name="name" value="<%= insert.name %>" required>
+        </div>
+        <div>
+            <label>Вес (г):</label>
+            <input type="number" name="weight" value="<%= insert.weight || '' %>" step="0.01">
+        </div>
+        <div>
+            <label>Количество:</label>
+            <input type="number" name="quantity" value="<%= insert.quantity || '' %>">
+        </div>
+        <div>
+            <label>Стоимость за грамм:</label>
+            <input type="number" name="cost_per_gram" value="<%= insert.cost_per_gram || '' %>" step="0.01">
+        </div>
+        <div>
+            <label>Доступность:</label>
+            <select name="availability_flag">
+                <option value="true" <%= insert.availability_flag ? 'selected' : '' %>>Доступен</option>
+                <option value="false" <%= !insert.availability_flag ? 'selected' : '' %>>Не доступен</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Обновить</button>
+        <a href="/admin" class="btn btn-secondary">Отмена</a>
+    </form>
+</body>
+</html>

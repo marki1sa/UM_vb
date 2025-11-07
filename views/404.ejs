@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница не найдена</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+    </style>
+    <link rel="stylesheet" href="style-ejs.css">
+</head>
+
+<body>
+    <div class="error-container">
+        <h1 class="error-code">404</h1>
+        <p class="error-message">Страница не найдена</p>
+        <p>Извините, запрашиваемая страница не существует или была перемещена.</p>
+        <a href="/" class="home-link">Вернуться на главную</a>
+        <% if (user) { %>
+            <a href="/profile" class="home-link" style="margin-left: 10px;">В профиль</a>
+            <% } else { %>
+                <a href="/login" class="home-link" style="margin-left: 10px;">Войти</a>
+                <% } %>
+    </div>
+</body>
+
+</html>
